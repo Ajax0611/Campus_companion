@@ -102,7 +102,10 @@ export async function getSkillRecommendations(data: {
     });
 
     if (response.status === 401) throw new Error('Please sign in for recommendations');
-    if (!response.ok) throw new Error('Failed to get recommendations');
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || 'Failed to get recommendations');
+    }
 
     return { data: await response.json() };
 }

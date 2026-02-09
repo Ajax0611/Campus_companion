@@ -12,8 +12,8 @@ export async function extractTextFromPDF(file: File): Promise<string> {
     // Dynamically import pdf.js only on client side
     const pdfjsLib = await import('pdfjs-dist');
 
-    // Configure the worker using CDN
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
+    // Configure the worker using unpkg CDN (more reliable for all versions)
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
 
     return new Promise((resolve, reject) => {
         const reader = new FileReader();

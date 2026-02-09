@@ -55,8 +55,8 @@ export default function ResumePage() {
 
         try {
             const text = await extractTextFromPDF(file);
-            if (text.length < 100) {
-                setParseError("Could not extract enough text from PDF. Please try pasting the text directly.");
+            if (text.length < 50) {
+                setParseError("This PDF appears to be scanned or image-based. Please use 'Paste Text' mode and copy your resume text manually.");
                 setParsing(false);
                 return;
             }

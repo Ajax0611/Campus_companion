@@ -210,7 +210,14 @@ export function useSkillRecommender() {
                 throw new Error('Failed to get recommendations');
             }
         } catch (error) {
-            const message = error instanceof Error ? error.message : 'Failed to get skill recommendations';
+            let message = 'Failed to get skill recommendations';
+            if (error instanceof Error) {
+                message = error.message;
+                // Make auth error more user-friendly
+                if (message.toLowerCase().includes('sign in') || message.toLowerCase().includes('unauthorized')) {
+                    message = 'Please sign in to generate your roadmap';
+                }
+            }
             setState({ data: null, loading: false, error: message });
             throw error;
         }
